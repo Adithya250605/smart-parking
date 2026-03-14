@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Parking Finder</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Smart Parking Finder</p>
+        <h1>Live Parking Availability</h1>
+        <p class="subhead">Simulated real-time view of slots across zones A, B, and C. Click a slot to toggle its state.</p>
+      </div>
+      <div class="summary">
+        <div class="metric">
+          <span class="label">Total Available</span>
+          <span class="value" id="total-available">0</span>
+          <span class="muted">of <span id="total-slots">0</span> slots</span>
+        </div>
+        <div class="metric">
+          <span class="label">Last Update</span>
+          <span class="value" id="last-updated">--</span>
+          <span class="muted">Auto refreshes every second</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <button class="btn" id="randomize-btn" type="button">Randomize</button>
+      <button class="btn ghost" id="reset-btn" type="button">Reset</button>
+      <a class="btn ghost" href="/admin">Admin Panel</a>
+      <div class="view-switch">
+        <button class="btn ghost active" data-view-btn="grid" type="button">Grid View</button>
+        <button class="btn ghost" data-view-btn="map" type="button">Map View</button>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="auto-toggle" />
+        <span>Auto Simulate</span>
+      </label>
+      <label class="density">
+        <span>Occupancy</span>
+        <input id="density" type="range" min="5" max="95" value="55" />
+        <span id="density-value">55%</span>
+      </label>
+    </section>
+
+    <section class="zones view-section" data-view-section="grid">
+      {% for zone, count in zones.items() %}
+      <div class="zone" data-zone="{{ zone }}">
+        <div class="zone-header">
+          <h2>Zone {{ zone }}</h2>
+          <div class="zone-count">
+            <span class="available" id="zone-{{ zone }}-available">0</span>
+            <span class="muted">available</span>
+          </div>
+        </div>
+        <div class="slot-grid" id="grid-{{ zone }}">
+          {% for idx in range(1, count + 1) %}
+          <button class="slot" data-slot="{{ zone }}{{ idx }}" type="button">
+            <span class="slot-id">{{ zone }}{{ idx }}</span>
+            <span class="slot-status">--</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="map view-section hidden" data-view-section="map">
+      <div class="map-canvas">
+        {% for zone, count in zones.items() %}
+        <div class="map-zone" data-zone="{{ zone }}">
+          <div class="map-zone-header">Zone {{ zone }}</div>
+          <div class="map-lane">
+            <div class="lane-stripe"></div>
+            <div class="map-slots">
+              {% for idx in range(1, count + 1) %}
+              <button class="slot map-slot" data-slot="{{ zone }}{{ idx }}" type="button">
+                <span class="slot-id">{{ zone }}{{ idx }}</span>
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="map-flow">
+          <span class="flow-arrow">Traffic Flow</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="legend">
+      <div class="legend-item"><span class="dot available"></span>Available</div>
+      <div class="legend-item"><span class="dot occupied"></span>Occupied</div>
+      <div class="legend-item"><span class="dot unknown"></span>Unknown</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

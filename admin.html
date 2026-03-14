@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parking Admin Panel</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="page admin">
+    <header class="hero admin-hero">
+      <div>
+        <p class="eyebrow">Admin Panel</p>
+        <h1>Parking Operations</h1>
+        <p class="subhead">Manage zones, bulk actions, and live status checks.</p>
+      </div>
+      <div class="summary">
+        <div class="metric">
+          <span class="label">Total Available</span>
+          <span class="value" id="admin-total-available">0</span>
+          <span class="muted">of <span id="admin-total-slots">0</span> slots</span>
+        </div>
+        <div class="metric">
+          <span class="label">Last Update</span>
+          <span class="value" id="admin-last-updated">--</span>
+          <span class="muted">Synced with live data</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="admin-actions">
+      <button class="btn" id="admin-set-all-available" type="button">Set All Available</button>
+      <button class="btn" id="admin-set-all-occupied" type="button">Set All Occupied</button>
+      <button class="btn ghost" id="admin-randomize" type="button">Randomize</button>
+      <button class="btn ghost" id="admin-reset" type="button">Reset</button>
+      <a class="btn ghost" href="/">Back to Live View</a>
+    </section>
+
+    <section class="admin-zones">
+      {% for zone, count in zones.items() %}
+      <div class="admin-zone" data-zone="{{ zone }}">
+        <div class="admin-zone-header">
+          <h2>Zone {{ zone }}</h2>
+          <div class="zone-count">
+            <span class="available" id="admin-zone-{{ zone }}-available">0</span>
+            <span class="muted">available</span>
+          </div>
+        </div>
+        <div class="admin-zone-actions">
+          <button class="btn" data-zone-action="available" data-zone="{{ zone }}" type="button">Set Available</button>
+          <button class="btn ghost" data-zone-action="occupied" data-zone="{{ zone }}" type="button">Set Occupied</button>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
